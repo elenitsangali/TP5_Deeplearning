@@ -8,6 +8,7 @@ class FastGradientSignMethod:
     Attributes:
         model (torch.nn.Module): The model to attack.
         eps (float): Maximum perturbation (L-infinity norm bound).
+        lol
     """
     def __init__(self, model, eps):
         """
