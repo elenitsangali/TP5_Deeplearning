@@ -38,12 +38,14 @@ class FastGradientSignMethod:
 
         # get model output and compute loss (cross-entropy)
         loss = nn.CrossEntropyLoss()(self.model(x + delta), y)
+        
         loss.backward()
+        
+        perturbation = self.eps*torch.sign(delta.grad)
 
         ## apply one step of sign gradient ascent to the input
-
+        
         ## To do 12
-        raise NotImplementedError 
         return perturbation
 
 class ProjectedGradientDescent:

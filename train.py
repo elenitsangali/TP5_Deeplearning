@@ -66,6 +66,7 @@ def main(args):
     loss, acc = test_model(model, test_loader, device)
     losses_test.append(loss)
     acc_test.append(acc)
+    best_loss = 10000
 
     # Initialize a progress bar for tracking the progress of epochs
     pbar = tqdm.trange(args.epochs)
@@ -102,8 +103,11 @@ def main(args):
         plot_results(losses_train, losses_test, acc_train, acc_test, args)
 
         # To do 6
-        save_model(model, args)
-        visualize_results(x_test, y_test, model, device, args)
+        if loss < best_loss: 
+            save_model(model, args)
+            visualize_results(x_test, y_test, model, device, args)
+            best_loss = loss 
+            print("on update le modèle à l'époque", epoch)
 
     # Save the final results 
     with open(os.path.join(args.path, 'results.txt'), 'a') as f:
